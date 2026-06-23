@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вайлдберриз — Интернет-магазин</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">Wildberries</div>
+            <div class="search-box">
+                <input type="text" placeholder="Я ищу...">
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="banner">
+        <div class="banner-content">
+            <h2>🔥 МЕГА РАСПРОДАЖА 🔥</h2>
+            <p>Скидки до -90% на всё!</p>
+        </div>
+    </section>
+
+    <!-- Сетка товаров -->
+    <main class="catalog">
+        <h3>Хиты продаж</h3>
+        <div class="products-grid">
+            
+            <!-- Карточка товара 1 -->
+            <div class="product-card" data-title="Смартфон WB Phone X" data-price="14 990 ₽" data-img="📱" data-desc="Флагманский смартфон с потрясающим экраном 120 Гц, отличной камерой 108 Мп и мощной батареей на два дня активного использования. В комплекте быстрая зарядка!">
+                <div class="badge discount">-50%</div>
+                <div class="product-img img-purple">📱</div>
+                <div class="product-price">
+                    <span class="new-price">14 990 ₽</span>
+                    <span class="old-price">29 990 ₽</span>
+                </div>
+                <p class="product-name">Смартфон WB Phone X</p>
+                <div class="card-buttons">
+                    <button class="btn-view">Посмотреть</button>
+                    <button class="add-to-cart">🛒</button>
+                </div>
+            </div>
+
+            <!-- Карточка товара 2 -->
+            <div class="product-card" data-title="Кроссовки стильные демисезонные" data-price="3 200 ₽" data-img="👟" data-desc="Удобные и легкие кроссовки из дышащих материалов. Идеально подходят как для занятий спортом, так и для повседневных прогулок по городу. Износостойкая подошва.">
+                <div class="badge hit">Хит</div>
+                <div class="product-img img-pink">👟</div>
+                <div class="product-price">
+                    <span class="new-price">3 200 ₽</span>
+                    <span class="old-price">6 400 ₽</span>
+                </div>
+                <p class="product-name">Кроссовки стильные демисезонные</p>
+                <div class="card-buttons">
+                    <button class="btn-view">Посмотреть</button>
+                    <button class="add-to-cart">🛒</button>
+                </div>
+            </div>
+
+            <!-- Карточка товара 3 -->
+            <div class="product-card" data-title="Рюкзак городской водонепроницаемый" data-price="1 890 ₽" data-img="🎒" data-desc="Вместительный городской рюкзак с отделением для ноутбука до 15.6 дюймов. Влагозащитная ткань спасет ваши вещи в дождливую погоду. Есть USB-порт для зарядки.">
+                <div class="badge discount">-30%</div>
+                <div class="product-img img-orange">🎒</div>
+                <div class="product-price">
+                    <span class="new-price">1 890 ₽</span>
+                    <span class="old-price">2 700 ₽</span>
+                </div>
+                <p class="product-name">Рюкзак городской водонепроницаемый</p>
+                <div class="card-buttons">
+                    <button class="btn-view">Посмотреть</button>
+                    <button class="add-to-cart">🛒</button>
+                </div>
+            </div>
+
+            <!-- Карточка товара 4 -->
+            <div class="product-card" data-title="Беспроводные наушники с басом" data-price="4 500 ₽" data-img="🎧" data-desc="Наушники с активным шумоподавлением и глубоким басом. До 40 часов работы от одного заряда кейса. Сенсорное управление и защита от брызг IPX4.">
+                <div class="product-img img-blue">🎧</div>
+                <div class="product-price">
+                    <span class="new-price">4 500 ₽</span>
+                </div>
+                <p class="product-name">Беспроводные наушники с басом</p>
+                <div class="card-buttons">
+                    <button class="btn-view">Посмотреть</button>
+                    <button class="add-to-cart">🛒</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ВСПЛЫВАЮЩЕЕ ОКНО (Модальное окно карточки товара) -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-window">
+            <button class="modal-close" id="closeModal">×</button>
+            <div class="modal-img" id="modalImg">📱</div>
+            <h2 class="modal-title" id="modalTitle">Название товара</h2>
+            <div class="modal-price" id="modalPrice">0 ₽</div>
+            <div class="modal-desc-title">Описание товара:</div>
+            <p class="modal-desc" id="modalDesc">Здесь будет подробное описание товара...</p>
+            <button class="modal-buy-btn">Добавить в корзину</button>
+        </div>
+    </div>
+
+    <!-- Нижнее меню для мобильных -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">🏠 <span>Главная</span></a>
+        <a href="#" class="nav-item">🔍 <span>Каталог</span></a>
+        <a href="#" class="nav-item">🛒 <span>Корзина</span></a>
+        <a href="#" class="nav-item">👤 <span>Профиль</span></a>
+    </nav>
+
+    <!-- Логика работы кнопки "Посмотреть" (JavaScript) -->
+    <script>
+        const modal = document.getElementById('productModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        
+        // Элементы внутри модального окна
+        const mImg = document.getElementById('modalImg');
+        const mTitle = document.getElementById('modalTitle');
+        const mPrice = document.getElementById('modalPrice');
+        const mDesc = document.getElementById('modalDesc');
+
+        // Находим все кнопки "Посмотреть"
+        document.querySelectorAll('.btn-view').forEach(button => {
+            button.addEventListener('click', (e) => {
+                // Ищем родительскую карточку товара, чтобы забрать из неё данные
+                const card = e.target.closest('.product-card');
+                
+                // Наполняем модальное окно данными из карточки
+                mImg.textContent = card.getAttribute('data-img');
+                mTitle.textContent = card.getAttribute('data-title');
+                mPrice.textContent = card.getAttribute('data-price');
+                mDesc.textContent = card.getAttribute('data-desc');
+                
+                // Показываем окно
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Запрещаем листать сайт на фоне
+            });
+        });
+
+        // Закрытие окна при клике на крестик
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = ''; // Возвращаем скролл
+        });
+
+        // Закрытие окна при клике на темный фон вокруг окна
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    </script>
+</body>
+</html>
