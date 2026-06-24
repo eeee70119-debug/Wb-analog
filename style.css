@@ -1,1 +1,65 @@
- 
+/* Обновленный body с анимированным фоном */
+body {
+    background-color: #0b0914; /* Темная основа как на картинке */
+    color: #fff; /* Меняем текст на белый, чтобы он читался на темном фоне */
+    padding-bottom: 70px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Создаем слой для анимированных неоновых кругов */
+body::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: -1; /* Прячем фон за контент сайта */
+    
+    /* Рисуем размытые фиолетовые сферы с помощью радиальных градиентов */
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(106, 49, 145, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 75% 20%, rgba(72, 17, 115, 0.4) 0%, transparent 45%),
+        radial-gradient(circle at 40% 70%, rgba(140, 39, 122, 0.25) 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(90, 20, 140, 0.35) 0%, transparent 40%);
+        
+    /* Включаем бесконечную анимацию вращения и покачивания */
+    animation: backgroundMove 25s linear infinite;
+    filter: blur(20px); /* Дополнительно размываем для мягкости */
+}
+
+/* Настройка анимации движения сфер */
+@keyframes backgroundMove {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1) translateY(-20px);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* --- Корректировка карточек товара под темный фон --- */
+.product-card {
+    background: rgba(255, 255, 255, 0.07); /* Делаем карточки полупрозрачными */
+    backdrop-filter: blur(10px); /* Эффект матового стекла */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.product-name {
+    color: #e2e2e9; /* Светлый текст для названий */
+}
+
+.catalog h3 {
+    color: #fff;
+}
+
+/* Подправка плейсхолдеров картинок, чтобы они не были слишком яркими */
+.product-img {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+} 
